@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yigit's Hacking Notes</title>
+<meta name="description" content="Sızma testlerinde kullanılan teknikler, zafiyetler ve test yöntemleri üzerine notlar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="bm-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a6e"/><stop offset="1" stop-color="#e2352b"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#bm-g)"/><path d="M10 7.5h12.5A1.5 1.5 0 0 1 24 9v14a1.5 1.5 0 0 1-1.5 1.5H10A2 2 0 0 1 8 22.5v-13a2 2 0 0 1 2-2Z" fill="#fff"/><path d="M12 7.5v17" stroke="#e2352b" stroke-width="1.2" opacity=".35"/><path class="bm-cur" d="M14.5 13l3 3-3 3" fill="none" stroke="#e2352b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 7.5v5l1.5-1.2 1.5 1.2v-5" fill="#e2352b"/></svg>
+    Yigit's Hacking Notes
+  </a>
+  <div class="top-actions">
+    <button class="icon-btn theme-btn" type="button" aria-label="Temayı değiştir">
+      <svg class="sun" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M4 4l1.4 1.4M14.6 14.6L16 16M4 16l1.4-1.4M14.6 5.4L16 4"/></svg>
+      <svg class="moon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7Z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="home">
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Yigit's Hacking Notes</h1>
+      <p class="lead">Sızma testlerinde kullandığım teknikleri burada not ediyorum. Sadece komutları değil, tekniğin neden çalıştığını da adım adım anlatmaya çalışıyorum.</p>
+      <div class="hero-acts">
+        <a class="latest" href="ad/rbcd/index.html">
+          <span class="latest-k">Son eklenen</span>
+          <span class="latest-n">RBCD</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </a>
+        <a class="li-link me-link" href="ben-kimim/index.html">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="5.5" r="2.8"/><path d="M2.8 14c.6-2.7 2.7-4.2 5.2-4.2s4.6 1.5 5.2 4.2"/></svg>
+          Ben kimim
+        </a>
+      </div>
+    </div>
+
+    <figure class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 480 300">
+        <defs>
+          <pattern id="ha-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+            <circle cx="1" cy="1" r="1" class="ha-dot"/>
+          </pattern>
+          <symbol id="ha-laptop" viewBox="0 0 80 80">
+            <rect class="ha-f" x="12" y="13" width="48" height="34" rx="4"/>
+            <path class="ha-f" d="M4 57 H68 L63 49 H9 Z"/>
+            <path class="ha-s" d="M21 24 l7 5.5 -7 5.5M32 37 h11"/>
+          </symbol>
+          <symbol id="ha-dc" viewBox="0 0 80 80">
+            <rect class="ha-f" x="22" y="6" width="32" height="60" rx="4"/>
+            <path class="ha-s" d="M29 17 H47 M29 25 H47 M29 33 H47"/>
+            <circle class="ha-fill" cx="30" cy="56" r="1.9"/>
+            <circle class="ha-fill" cx="36" cy="56" r="1.9"/>
+            <circle class="ha-f ha-k" cx="55" cy="54" r="13"/>
+            <circle class="ha-s ha-k" cx="49.5" cy="54" r="3.6"/>
+            <path class="ha-s ha-k" d="M53.2 54 H62 M59.2 54 V58 M62 54 V57"/>
+          </symbol>
+          <symbol id="ha-ticket" viewBox="0 0 88 50">
+            <path class="ha-f" d="M4 1 H78 A3 3 0 0 1 81 4 V16 A6 6 0 0 0 81 28 V40 A3 3 0 0 1 78 43 H4 A3 3 0 0 1 1 40 V28 A6 6 0 0 0 1 16 V4 A3 3 0 0 1 4 1 Z"/>
+            <path class="ha-s ha-perf" d="M22 6 V38"/>
+            <path class="ha-s" d="M8 16 h8 M8 22 h6 M8 28 h8"/>
+          </symbol>
+        </defs>
+
+        <rect width="480" height="300" fill="url(#ha-grid)"/>
+
+        <path id="ha-req" class="ha-lane" d="M138,118 C200,70 280,70 342,118"/>
+        <path id="ha-res" class="ha-lane" d="M342,162 C280,210 200,210 138,162"/>
+        <text class="ha-lbl" x="240" y="68">TGS-REQ</text>
+        <text class="ha-lbl" x="240" y="226">TGS-REP</text>
+
+        <g transform="translate(98 140)">
+          <circle class="ha-halo" r="44"/>
+          <use href="#ha-laptop" x="-38" y="-40" width="76" height="76"/>
+          <text class="ha-name" y="66">Saldırgan</text>
+        </g>
+        <g transform="translate(382 140)">
+          <circle class="ha-halo" r="44"/>
+          <use href="#ha-dc" x="-38" y="-40" width="76" height="76"/>
+          <text class="ha-name" y="66">DC01</text>
+        </g>
+
+        <!-- istek paketi -->
+        <g class="ha-move">
+          <rect class="ha-pkt" x="-22" y="-9" width="44" height="18" rx="9"/>
+          <text class="ha-pkt-t" y="3.5">SPN</text>
+          <animateMotion dur="6s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.08;0.4;1" keyPoints="0;0;1;1"><mpath href="#ha-req"/></animateMotion>
+          <animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;0.08;0.38;0.42;1"/>
+        </g>
+        <!-- dönen ticket -->
+        <g class="ha-move">
+          <g transform="translate(-22 -12.5)">
+            <use href="#ha-ticket" width="44" height="25"/>
+          </g>
+          <g transform="translate(9 -9)">
+            <path class="ha-lock-s" d="M-3 0 V-2.6 a3 3 0 0 1 6 0 V0"/>
+            <rect class="ha-lock" x="-4.6" y="-.4" width="9.2" height="7" rx="1.4"/>
+          </g>
+          <animateMotion dur="6s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.5;0.86;1" keyPoints="0;0;1;1"><mpath href="#ha-res"/></animateMotion>
+          <animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.48;0.52;0.84;0.9;1"/>
+        </g>
+
+        <g class="ha-static">
+          <g transform="translate(240 186)">
+            <g transform="translate(-22 -12.5)"><use href="#ha-ticket" width="44" height="25"/></g>
+          </g>
+        </g>
+
+        <g transform="translate(240 268)">
+          <rect class="ha-term" x="-170" y="-15" width="340" height="30" rx="8"/>
+          <text class="ha-term-t" x="-156" y="4.5"><tspan class="ha-m">$</tspan> hashcat -m 13100 <tspan class="ha-a">kerberoast_hashes.txt</tspan></text>
+        </g>
+      </svg>
+    </figure>
+  </section>
+
+  <section class="topics" aria-labelledby="konular">
+    <h2 id="konular">Konular</h2>
+
+    <div class="topic-group">
+      <div class="tg-head">
+        <span class="tg-ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><rect x="5.5" y="1.5" width="5" height="3.5" rx="1"/><rect x="1.5" y="11" width="5" height="3.5" rx="1"/><rect x="9.5" y="11" width="5" height="3.5" rx="1"/><path d="M8 5v3M4 11V8h8v3"/></svg></span>
+        <h3>Active Directory</h3>
+        <span class="tg-n">5 not</span>
+      </div>
+
+      <p class="tg-sub">Kerberos</p>
+      <ul class="topic-list">
+        <li>
+          <a class="topic" href="ad/kerberoasting/index.html">
+            <span class="t-main">
+              <span class="t-name">Kerberoasting</span>
+              <span class="t-desc">SPN tanımlı service account'larının ticket'larını isteyip parolalarını offline kırma.</span>
+            </span>
+            <svg class="t-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+          </a>
+        </li>
+        <li>
+          <a class="topic" href="ad/asreproasting/index.html">
+            <span class="t-main">
+              <span class="t-name">AS-REP Roasting</span>
+              <span class="t-desc">Preauth'u kapalı hesapların AS-REP cevabını alıp parolalarını offline kırma.</span>
+            </span>
+            <svg class="t-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+          </a>
+        </li>
+      </ul>
+
+      <p class="tg-sub">Delegation</p>
+      <ul class="topic-list">
+        <li>
+          <a class="topic" href="ad/unconstrained-delegation/index.html">
+            <span class="t-main">
+              <span class="t-name">Unconstrained Delegation</span>
+              <span class="t-desc">Delegation açık bir sunucuya DC'yi coerce edip DC'nin TGT'sini alma.</span>
+            </span>
+            <svg class="t-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+          </a>
+        </li>
+        <li>
+          <a class="topic" href="ad/constrained-delegation/index.html">
+            <span class="t-main">
+              <span class="t-name">Constrained Delegation</span>
+              <span class="t-desc">Delegation tanımlı bir hesapla S4U kullanarak Administrator adına ticket alma.</span>
+            </span>
+            <svg class="t-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+          </a>
+        </li>
+        <li>
+          <a class="topic" href="ad/rbcd/index.html">
+            <span class="t-main">
+              <span class="t-name">Resource-Based Constrained Delegation</span>
+              <span class="t-desc">Bir computer object'indeki yazma yetkisini o bilgisayarda admin yetkisine çevirme.</span>
+            </span>
+            <svg class="t-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <footer class="footer">Yiğit Şengezer · <a href="ben-kimim/index.html">Ben kimim</a></footer>
+</main>
+
+<script src="assets/js/theme.js"></script>
+</body>
+</html>

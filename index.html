@@ -33,9 +33,9 @@
       <h1>Yigit's Hacking Notes</h1>
       <p class="lead">Sızma testlerinde kullandığım teknikleri burada not ediyorum. Sadece komutları değil, tekniğin neden çalıştığını da adım adım anlatmaya çalışıyorum.</p>
       <div class="hero-acts">
-        <a class="latest" href="ad/rbcd/index.html">
+        <a class="latest" href="ad/golden-ticket/index.html">
           <span class="latest-k">Son eklenen</span>
-          <span class="latest-n">RBCD</span>
+          <span class="latest-n">Golden Ticket</span>
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
         </a>
         <a class="li-link me-link" href="ben-kimim/index.html">
@@ -131,7 +131,7 @@
       <div class="tg-head">
         <span class="tg-ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><rect x="5.5" y="1.5" width="5" height="3.5" rx="1"/><rect x="1.5" y="11" width="5" height="3.5" rx="1"/><rect x="9.5" y="11" width="5" height="3.5" rx="1"/><path d="M8 5v3M4 11V8h8v3"/></svg></span>
         <h3>Active Directory</h3>
-        <span class="tg-n">5 not</span>
+        <span class="tg-n">7 not</span>
       </div>
 
       <p class="tg-sub">Kerberos</p>
@@ -150,6 +150,24 @@
             <span class="t-main">
               <span class="t-name">AS-REP Roasting</span>
               <span class="t-desc">Preauth'u kapalı hesapların AS-REP cevabını alıp parolalarını offline kırma.</span>
+            </span>
+            <svg class="t-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+          </a>
+        </li>
+              <li>
+          <a class="topic" href="ad/silver-ticket/index.html">
+            <span class="t-main">
+              <span class="t-name">Silver Ticket</span>
+              <span class="t-desc">Bir servisin key'iyle KDC'ye gitmeden sahte service ticket üretip o servise Administrator olarak erişme.</span>
+            </span>
+            <svg class="t-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+          </a>
+        </li>
+        <li>
+          <a class="topic" href="ad/golden-ticket/index.html">
+            <span class="t-main">
+              <span class="t-name">Golden Ticket</span>
+              <span class="t-desc">krbtgt key'iyle sahte TGT üretip domain'deki her servise Domain Admin olarak erişme.</span>
             </span>
             <svg class="t-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
           </a>

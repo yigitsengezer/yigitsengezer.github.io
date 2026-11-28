@@ -57,6 +57,8 @@
     forwardable: ["Forwardable", "Ticket'ın başka bir ticket istemek için kullanılabileceğini gösteren bayrak. S4U2Proxy bunu ister."],
     rbcdattr: ["msDS-AllowedToActOnBehalfOfOtherIdentity", "RBCD'de hedef bilgisayarın, kullanıcılar adına kendisine gelebilecek hesapları tuttuğu attribute."],
     maq: ["MachineAccountQuota", "ms-DS-MachineAccountQuota. Bir kullanıcının domain'e ekleyebileceği bilgisayar sayısı. Varsayılan 10."],
+    domsid: ["Domain SID", "Domain'in kimlik numarası, ör. S-1-5-21-1004336348-1177238915-682003330. Hesapların SID'i bunun sonuna RID eklenerek oluşur; Administrator'ın RID'i 500'dür."],
+    pacval: ["PAC doğrulama", "Servisin ticket'taki PAC'i DC'ye gönderip KDC imzasını kontrol ettirmesi. Servis olarak çalışan süreçlerde varsayılan olarak yapılmaz."],
     genericwrite: ["GenericWrite", "Nesnenin attribute'larını değiştirme yetkisi."],
     opsec: ["OPSEC", "Test sırasında savunma tarafının dikkatini çekmeden çalışmaya yönelik önlemler."],
   };

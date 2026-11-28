@@ -730,3 +730,4 @@ ul.plain li::marker { color: var(--muted); }
 
 
 .fix p code { overflow-wrap: anywhere; }
+.content > .about-page { margin: 0; padding: 0; max-width: 760px; }

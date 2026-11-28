@@ -27,7 +27,40 @@
   </div>
 </header>
 
-<main class="about-page">
+<div class="layout">
+  <nav class="sidebar" aria-label="Konular">
+    <div class="nav-group">
+      <div class="nav-head">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><rect x="5.5" y="1.5" width="5" height="3.5" rx="1"/><rect x="1.5" y="11" width="5" height="3.5" rx="1"/><rect x="9.5" y="11" width="5" height="3.5" rx="1"/><path d="M8 5v3M4 11V8h8v3"/></svg>
+        Active Directory
+      </div>
+      <div class="nav-sub">Kerberos</div>
+      <ul class="nav-list">
+        <li><a href="../ad/kerberoasting/index.html">Kerberoasting</a></li>
+        <li><a href="../ad/asreproasting/index.html">AS-REP Roasting</a></li>
+        <li><a href="../ad/silver-ticket/index.html">Silver Ticket</a></li>
+        <li><a href="../ad/golden-ticket/index.html">Golden Ticket</a></li>
+      </ul>
+      <div class="nav-sub">Delegation</div>
+      <ul class="nav-list">
+        <li><a href="../ad/unconstrained-delegation/index.html">Unconstrained Delegation</a></li>
+        <li><a href="../ad/constrained-delegation/index.html">Constrained Delegation</a></li>
+        <li><a href="../ad/rbcd/index.html">RBCD</a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <div class="nav-head">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="5.5" r="2.8"/><path d="M2.8 14a5.2 5.2 0 0 1 10.4 0"/></svg>
+        Hakkında
+      </div>
+      <ul class="nav-list">
+        <li><a href="index.html" aria-current="page">Ben kimim</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="content">
+  <div class="about-page">
   <h1>Ben kimim</h1>
   <p>Merhaba, ben Yiğit Şengezer. 2023'ten beri siber güvenlik alanında çalışıyorum, çoğunlukla da sızma testi yapıyorum.</p>
   <p>Bu siteyi aslında kendim için açtım. Testlerde aynı komutları, aynı detayları tekrar tekrar aradığımı fark ettim ve notlarımı bir yerde toplamaya karar verdim. Yazarken de sadece komutu bırakmak yerine tekniğin neden çalıştığını anlatmaya çalışıyorum; böylece hem ben unutmuyorum hem de başka birinin işine yarayabiliyor.</p>
@@ -73,7 +106,9 @@
   </section>
 
   <footer class="footer">Yiğit Şengezer · <a href="../index.html">Ana sayfa</a></footer>
-</main>
+  </div>
+  </main>
+</div>
 
 <script src="../assets/js/theme.js"></script>
 </body>

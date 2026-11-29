@@ -730,5 +730,5 @@ ul.plain li::marker { color: var(--muted); }
 .cert-chips b { font-size: 14px; font-weight: 650; color: var(--ink); }
 
 
-.fix p code { overflow-wrap: anywhere; }
+.conds p, .req p, .fix p { overflow-wrap: anywhere; }
 .content > .about-page { margin: 0; padding: 0; max-width: 760px; }

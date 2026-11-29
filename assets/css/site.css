@@ -691,6 +691,20 @@ h3 { font-size: 16.5px; font-weight: 700; margin: 0 0 4px; letter-spacing: -.01e
 .fix > p { margin: 6px 0 12px; font-size: 15px; }
 .fix-n { background: var(--ok-soft); border-color: transparent; color: var(--ok); }
 
+.practice {
+  display: flex; align-items: center; gap: 14px;
+  margin: 14px 0; padding: 16px 20px;
+  border: 1px solid var(--line); border-radius: 12px;
+  background: var(--surface); color: var(--ink); text-decoration: none;
+}
+.practice:hover { border-color: var(--line-2); }
+.pr-ic { width: 22px; height: 22px; flex: none; color: #7fbf00; }
+.pr-t { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+.pr-k { font-size: 12px; color: var(--muted); }
+.pr-n { font-weight: 600; }
+.pr-s { font-size: 13.5px; color: var(--ink-2); overflow-wrap: anywhere; }
+.pr-arr { width: 16px; height: 16px; flex: none; color: var(--muted); }
+
 ul.plain { padding-left: 20px; color: var(--ink-2); }
 ul.plain li { margin: 4px 0; }
 ul.plain li::marker { color: var(--muted); }

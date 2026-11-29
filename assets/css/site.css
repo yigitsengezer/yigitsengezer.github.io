@@ -591,6 +591,33 @@ h3 { font-size: 16.5px; font-weight: 700; margin: 0 0 4px; letter-spacing: -.01e
 .conds p { margin: 0; font-size: 14.5px; line-height: 1.6; color: var(--muted); }
 
 /* ---------- sekmeler ---------- */
+.vars {
+  margin: 14px 0 18px;
+  padding: 14px 16px 4px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.vars-h { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-weight: 600; font-size: 14.5px; }
+.vars-reset {
+  appearance: none; border: 1px solid var(--line); border-radius: 7px;
+  background: none; color: var(--muted); font: inherit; font-size: 12.5px; font-weight: 500;
+  padding: 3px 10px; cursor: pointer;
+}
+.vars-reset:hover { color: var(--ink); border-color: var(--line-2); }
+.vars-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 12px; }
+.vars-grid label { display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; color: var(--muted); }
+.vars-grid input {
+  width: 100%; box-sizing: border-box;
+  padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px;
+  background: var(--code-bg); color: var(--ink); font: 13px var(--mono);
+}
+.vars-grid input::placeholder { color: var(--muted); opacity: .7; }
+.vars-grid input:focus { outline: none; border-color: var(--accent); }
+.vars-note { margin: 10px 0; font-size: 12.5px; color: var(--muted); }
+.code .v { color: var(--accent); }
+@media (max-width: 600px) { .vars-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
 .tabs { margin: 18px 0; }
 .tab-list {
   display: inline-flex;

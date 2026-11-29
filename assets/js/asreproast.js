@@ -561,7 +561,7 @@
     capN.textContent = `Adım ${i + 1} / ${STEPS.length}`;
     capT.textContent = s.title;
     capB.innerHTML = window.KD.terms(s.body);
-    capTech.textContent = s.tech || "";
+    if (window.hnVars) window.hnVars.bind(capTech, s.tech || ""); else capTech.textContent = s.tech || "";
     capTech.parentElement.hidden = !s.tech;
     capTech.parentElement.classList.toggle("is-cmd", !!s.copy);
     S.arcLabel.style.opacity = "";

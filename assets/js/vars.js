@@ -3,13 +3,14 @@
 (function () {
   "use strict";
 
+  /* t: alanın sayfadaki komutlarda geçip geçmediğini bulan desen */
   const FIELDS = [
-    { k: "domain", l: "Domain", d: "corp.local" },
-    { k: "dcip", l: "DC IP", d: "10.0.0.10" },
-    { k: "dc", l: "DC adı", d: "dc01" },
-    { k: "user", l: "Kullanıcı", d: "jdoe" },
-    { k: "pass", l: "Parola", d: "Winter2025!" },
-    { k: "attip", l: "Saldırgan IP", d: "10.0.0.99" },
+    { k: "domain", l: "Domain", d: "corp.local", t: /corp\.local|DC=corp,DC=local/i },
+    { k: "dcip", l: "DC IP", d: "10.0.0.10", t: /10\.0\.0\.10(?!\d)/ },
+    { k: "dc", l: "DC adı", d: "dc01", t: /\bdc01\b/i },
+    { k: "user", l: "Kullanıcı", d: "jdoe", t: /\bjdoe\b/i },
+    { k: "pass", l: "Parola", d: "Winter2025!", t: /Winter2025!/i },
+    { k: "attip", l: "Saldırgan IP", d: "10.0.0.99", t: /10\.0\.0\.99(?!\d)/ },
   ];
   const KEY = "hn-vars";
   let V = {};
@@ -101,6 +102,9 @@
   function panel() {
     const tabs = document.querySelector("#komutlar ~ [data-tabs]");
     if (!tabs) return;
+    const text = Array.from(document.querySelectorAll(".code code")).map((c) => c.textContent).join("\n");
+    const used = FIELDS.filter((f) => f.t.test(text));
+    if (!used.length) return;
     const box = document.createElement("div");
     box.className = "vars";
     const head = document.createElement("div");
@@ -115,7 +119,7 @@
 
     const grid = document.createElement("div");
     grid.className = "vars-grid";
-    const inputs = FIELDS.map((f) => {
+    const inputs = used.map((f) => {
       const lab = document.createElement("label");
       const sp = document.createElement("span");
       sp.textContent = f.l;

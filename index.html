@@ -45,53 +45,17 @@
       </div>
     </div>
 
-    <figure class="hero-art">
-      <svg id="ha" viewBox="0 0 480 300" role="img" aria-label="Notlardaki tekniklerin birbirine bağlandığı saldırı yolları">
-        <defs>
-          <pattern id="ha-grid" width="20" height="20" patternUnits="userSpaceOnUse">
-            <circle cx="1" cy="1" r="1" class="ha-dot"/>
-          </pattern>
-          <symbol id="ha-user" viewBox="0 0 80 80">
-            <circle class="ha-f" cx="40" cy="27" r="13"/>
-            <path class="ha-f" d="M16 66 C16 50 27 43 40 43 S64 50 64 66 Z"/>
-          </symbol>
-          <symbol id="ha-srv" viewBox="0 0 80 80">
-            <rect class="ha-f" x="24" y="8" width="32" height="60" rx="4"/>
-            <path class="ha-s" d="M31 19 H49 M31 27 H49 M31 35 H49"/>
-            <circle class="ha-fill" cx="32" cy="58" r="1.9"/>
-            <circle class="ha-fill" cx="38" cy="58" r="1.9"/>
-          </symbol>
-          <symbol id="ha-ca" viewBox="0 0 80 80">
-            <rect class="ha-f" x="22" y="6" width="32" height="60" rx="4"/>
-            <path class="ha-s" d="M29 17 H47 M29 25 H47 M29 33 H47"/>
-            <circle class="ha-fill" cx="30" cy="56" r="1.9"/>
-            <circle class="ha-fill" cx="36" cy="56" r="1.9"/>
-            <circle class="ha-f" cx="55" cy="54" r="13"/>
-            <circle class="ha-s" cx="55" cy="51" r="4.6"/>
-            <path class="ha-s" d="M52.5 55.2 l-1.6 6 4.1 -2 4.1 2 -1.6 -6" style="stroke-width:1.5"/>
-          </symbol>
-          <symbol id="ha-dc" viewBox="0 0 80 80">
-            <rect class="ha-f" x="22" y="6" width="32" height="60" rx="4"/>
-            <path class="ha-s" d="M29 17 H47 M29 25 H47 M29 33 H47"/>
-            <circle class="ha-fill" cx="30" cy="56" r="1.9"/>
-            <circle class="ha-fill" cx="36" cy="56" r="1.9"/>
-            <circle class="ha-f ha-k" cx="55" cy="54" r="13"/>
-            <circle class="ha-s ha-k" cx="49.5" cy="54" r="3.6"/>
-            <path class="ha-s ha-k" d="M53.2 54 H62 M59.2 54 V58 M62 54 V57"/>
-          </symbol>
-        </defs>
-
-        <rect width="480" height="300" fill="url(#ha-grid)"/>
-        <g id="ha-lanes"></g>
-        <g id="ha-edges"></g>
-        <g id="ha-nodes"></g>
-        <g id="ha-pills"></g>
-
-        <g transform="translate(240 276)">
-          <rect class="ha-term" x="-222" y="-15" width="444" height="30" rx="8"/>
-          <text id="ha-term" class="ha-term-t" x="-208" y="4.5"></text>
-        </g>
-      </svg>
+    <figure class="hero-term">
+      <div class="ht-h">
+        <span>bash</span>
+        <span class="ht-dots" role="group" aria-label="Örnekler"></span>
+      </div>
+      <pre class="ht-body"><code id="ht-code"></code></pre>
+      <a class="ht-foot" id="ht-foot" href="ad/kerberoasting/index.html">
+        <span class="ht-cat" id="ht-cat">Active Directory</span>
+        <span class="ht-name" id="ht-name">Kerberoasting</span>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+      </a>
     </figure>
   </section>
 
@@ -239,6 +203,6 @@
 </main>
 
 <script src="assets/js/theme.js"></script>
-<script src="assets/js/home-path.js"></script>
+<script src="assets/js/home-term.js"></script>
 </body>
 </html>

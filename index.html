@@ -45,16 +45,30 @@
       </div>
     </div>
 
-    <figure class="hero-art" aria-hidden="true">
-      <svg viewBox="0 0 480 300">
+    <figure class="hero-art">
+      <svg id="ha" viewBox="0 0 480 300" role="img" aria-label="Notlardaki tekniklerin birbirine bağlandığı saldırı yolları">
         <defs>
           <pattern id="ha-grid" width="20" height="20" patternUnits="userSpaceOnUse">
             <circle cx="1" cy="1" r="1" class="ha-dot"/>
           </pattern>
-          <symbol id="ha-laptop" viewBox="0 0 80 80">
-            <rect class="ha-f" x="12" y="13" width="48" height="34" rx="4"/>
-            <path class="ha-f" d="M4 57 H68 L63 49 H9 Z"/>
-            <path class="ha-s" d="M21 24 l7 5.5 -7 5.5M32 37 h11"/>
+          <symbol id="ha-user" viewBox="0 0 80 80">
+            <circle class="ha-f" cx="40" cy="27" r="13"/>
+            <path class="ha-f" d="M16 66 C16 50 27 43 40 43 S64 50 64 66 Z"/>
+          </symbol>
+          <symbol id="ha-srv" viewBox="0 0 80 80">
+            <rect class="ha-f" x="24" y="8" width="32" height="60" rx="4"/>
+            <path class="ha-s" d="M31 19 H49 M31 27 H49 M31 35 H49"/>
+            <circle class="ha-fill" cx="32" cy="58" r="1.9"/>
+            <circle class="ha-fill" cx="38" cy="58" r="1.9"/>
+          </symbol>
+          <symbol id="ha-ca" viewBox="0 0 80 80">
+            <rect class="ha-f" x="22" y="6" width="32" height="60" rx="4"/>
+            <path class="ha-s" d="M29 17 H47 M29 25 H47 M29 33 H47"/>
+            <circle class="ha-fill" cx="30" cy="56" r="1.9"/>
+            <circle class="ha-fill" cx="36" cy="56" r="1.9"/>
+            <circle class="ha-f" cx="55" cy="54" r="13"/>
+            <circle class="ha-s" cx="55" cy="51" r="4.6"/>
+            <path class="ha-s" d="M52.5 55.2 l-1.6 6 4.1 -2 4.1 2 -1.6 -6" style="stroke-width:1.5"/>
           </symbol>
           <symbol id="ha-dc" viewBox="0 0 80 80">
             <rect class="ha-f" x="22" y="6" width="32" height="60" rx="4"/>
@@ -65,60 +79,17 @@
             <circle class="ha-s ha-k" cx="49.5" cy="54" r="3.6"/>
             <path class="ha-s ha-k" d="M53.2 54 H62 M59.2 54 V58 M62 54 V57"/>
           </symbol>
-          <symbol id="ha-ticket" viewBox="0 0 88 50">
-            <path class="ha-f" d="M4 1 H78 A3 3 0 0 1 81 4 V16 A6 6 0 0 0 81 28 V40 A3 3 0 0 1 78 43 H4 A3 3 0 0 1 1 40 V28 A6 6 0 0 0 1 16 V4 A3 3 0 0 1 4 1 Z"/>
-            <path class="ha-s ha-perf" d="M22 6 V38"/>
-            <path class="ha-s" d="M8 16 h8 M8 22 h6 M8 28 h8"/>
-          </symbol>
         </defs>
 
         <rect width="480" height="300" fill="url(#ha-grid)"/>
+        <g id="ha-lanes"></g>
+        <g id="ha-edges"></g>
+        <g id="ha-nodes"></g>
+        <g id="ha-pills"></g>
 
-        <path id="ha-req" class="ha-lane" d="M138,118 C200,70 280,70 342,118"/>
-        <path id="ha-res" class="ha-lane" d="M342,162 C280,210 200,210 138,162"/>
-        <text class="ha-lbl" x="240" y="68">TGS-REQ</text>
-        <text class="ha-lbl" x="240" y="226">TGS-REP</text>
-
-        <g transform="translate(98 140)">
-          <circle class="ha-halo" r="44"/>
-          <use href="#ha-laptop" x="-38" y="-40" width="76" height="76"/>
-          <text class="ha-name" y="66">Saldırgan</text>
-        </g>
-        <g transform="translate(382 140)">
-          <circle class="ha-halo" r="44"/>
-          <use href="#ha-dc" x="-38" y="-40" width="76" height="76"/>
-          <text class="ha-name" y="66">DC01</text>
-        </g>
-
-        <!-- istek paketi -->
-        <g class="ha-move">
-          <rect class="ha-pkt" x="-22" y="-9" width="44" height="18" rx="9"/>
-          <text class="ha-pkt-t" y="3.5">SPN</text>
-          <animateMotion dur="6s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.08;0.4;1" keyPoints="0;0;1;1"><mpath href="#ha-req"/></animateMotion>
-          <animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;0.08;0.38;0.42;1"/>
-        </g>
-        <!-- dönen ticket -->
-        <g class="ha-move">
-          <g transform="translate(-22 -12.5)">
-            <use href="#ha-ticket" width="44" height="25"/>
-          </g>
-          <g transform="translate(9 -9)">
-            <path class="ha-lock-s" d="M-3 0 V-2.6 a3 3 0 0 1 6 0 V0"/>
-            <rect class="ha-lock" x="-4.6" y="-.4" width="9.2" height="7" rx="1.4"/>
-          </g>
-          <animateMotion dur="6s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.5;0.86;1" keyPoints="0;0;1;1"><mpath href="#ha-res"/></animateMotion>
-          <animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.48;0.52;0.84;0.9;1"/>
-        </g>
-
-        <g class="ha-static">
-          <g transform="translate(240 186)">
-            <g transform="translate(-22 -12.5)"><use href="#ha-ticket" width="44" height="25"/></g>
-          </g>
-        </g>
-
-        <g transform="translate(240 268)">
-          <rect class="ha-term" x="-170" y="-15" width="340" height="30" rx="8"/>
-          <text class="ha-term-t" x="-156" y="4.5"><tspan class="ha-m">$</tspan> hashcat -m 13100 <tspan class="ha-a">kerberoast_hashes.txt</tspan></text>
+        <g transform="translate(240 276)">
+          <rect class="ha-term" x="-222" y="-15" width="444" height="30" rx="8"/>
+          <text id="ha-term" class="ha-term-t" x="-208" y="4.5"></text>
         </g>
       </svg>
     </figure>
@@ -268,5 +239,6 @@
 </main>
 
 <script src="assets/js/theme.js"></script>
+<script src="assets/js/home-path.js"></script>
 </body>
 </html>

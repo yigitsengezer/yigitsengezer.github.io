@@ -69,6 +69,7 @@
     epa: ["EPA", "Extended Protection for Authentication. NTLM kimlik doğrulamasını TLS bağlantısına bağlar ve relay'i engeller."],
     relay: ["NTLM relay", "Saldırgana gelen NTLM kimlik doğrulamasını başka bir sunucuya aktarıp kurbanın adına oturum açmak."],
     kcl: ["msDS-KeyCredentialLink", "Hesaba bağlı public key'lerin tutulduğu attribute. Windows Hello for Business bu key'lerle parolasız giriş yapar."],
+    webclient: ["WebClient", "Windows'un WebDAV istemcisi. Çalışıyorsa \\\\sunucu@80\\yol gibi adreslere SMB yerine HTTP ile bağlanır ve NTLM kimliği HTTP üzerinden gider."],
     genericwrite: ["GenericWrite", "Nesnenin attribute'larını değiştirme yetkisi."],
     opsec: ["OPSEC", "Test sırasında savunma tarafının dikkatini çekmeden çalışmaya yönelik önlemler."],
   };

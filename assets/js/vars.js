@@ -29,6 +29,17 @@
   const host = (k, l, d) => F(k, l, d, { re: NAME(d), ci: true, host: true });
   const name = (k, l, d) => F(k, l, d, { re: NAME(d), ci: true });
   const secretText = (k, l, d) => F(k, l, d, { secret: true });
+  /* SPN: bütün olarak değişir; boşsa içindeki host/domain yine değişir.
+     alt: SPN'den türeyen diğer yazımlar [desen, (m, v) => yeni] */
+  const spn = (k, l, d, alt = []) => F(k, l, d, {
+    re: [esc(d)].concat(alt.map((a) => a[0])).join("|"), ci: true, whole: true,
+    fmt(m, v) {
+      for (const [re, fn] of alt) if (new RegExp("^(?:" + re + ")$", "i").test(m)) return fn(m, v);
+      return v;
+    },
+  });
+  const svc = (v) => v.split("/")[0];
+  const tgt = (v) => v.split("/").slice(1).join("/");
 
   const PAGE = {
     kerberoasting: [name("tuser", "Hedef hesap", "svc_sql")],
@@ -38,6 +49,9 @@
       secretText("svcpass", "Servis parolası", "Summer2024!"),
       hash("svchash", "Servis NT hash", "72f0eefcc213ea8f350773b831cf2c9c"),
       host("host", "Hedef sunucu", "sql01"),
+      spn("spn", "SPN", "MSSQLSvc/sql01.corp.local:1433", [
+        ["/target:sql01\\.corp\\.local:1433 /service:MSSQLSvc", (m, v) => "/target:" + tgt(v) + " /service:" + svc(v)],
+      ]),
     ],
     "golden-ticket": [
       hash("krbhash", "krbtgt NT hash", "7c1e9f04b2a85d3e6f19c0a7d4b3e821"),
@@ -54,6 +68,9 @@
       secretText("svcpass", "Servis parolası", "Web2024!"),
       hash("svchash", "Servis NT hash", "a3b7f0c1d9e24f6b8c5a1e0d7f3b9c42"),
       host("host", "Hedef sunucu", "fs01"),
+      spn("spn", "Delegation SPN", "cifs/fs01.corp.local", [
+        ["cifs_fs01\\.corp\\.local", (m, v) => v.replace("/", "_")],
+      ]),
     ],
     rbcd: [
       host("host", "Hedef sunucu", "fs01"),
@@ -111,13 +128,23 @@
   }
   const val = (f) => (V[f.key] || "").trim();
 
-  let RE = null;
+  let RE = null, INNER = null;
   let active = [];
 
-  function map(m) {
+  /* boş SPN'in içindeki parçaları diğer alanlarla değiştirir */
+  function inner(m) {
+    if (!INNER) return null;
+    let changed = false;
+    const r = m.replace(INNER, (x) => { const y = map(x, true); if (y == null) return x; changed = true; return y; });
+    return changed ? r : null;
+  }
+
+  function map(m, noWhole) {
     for (const f of active) {
+      if (noWhole && f.whole) continue;
       if (!f.full.test(m)) continue;
       const v = val(f);
+      if (f.whole) return v ? f.fmt(m, v) : inner(m);
       if (!v) return null;
       if (f.k === "domain") {
         if (m.toLowerCase().startsWith("dc=")) return v.split(".").filter(Boolean).map((x) => "DC=" + x).join(",");
@@ -206,7 +233,10 @@
     active = ALL.filter((f) => f.test.test(text));
     if (!active.length) return;
     /* uzun desenler önce */
-    RE = new RegExp(active.map((f) => f.src).sort((a, b) => b.length - a.length).join("|"), "gi");
+    const srcs = (list) => list.map((f) => f.src).sort((a, b) => b.length - a.length).join("|");
+    RE = new RegExp(srcs(active), "gi");
+    const rest = active.filter((f) => !f.whole);
+    if (rest.length) INNER = new RegExp(srcs(rest), "gi");
 
     const box = document.createElement("div");
     box.className = "vars";

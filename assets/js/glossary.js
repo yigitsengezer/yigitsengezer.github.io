@@ -68,6 +68,7 @@
     webenroll: ["Web Enrollment", "CA'nın /certsrv adresindeki web arayüzü. Sertifika isteklerini HTTP üzerinden alır."],
     epa: ["EPA", "Extended Protection for Authentication. NTLM kimlik doğrulamasını TLS bağlantısına bağlar ve relay'i engeller."],
     relay: ["NTLM relay", "Saldırgana gelen NTLM kimlik doğrulamasını başka bir sunucuya aktarıp kurbanın adına oturum açmak."],
+    kcl: ["msDS-KeyCredentialLink", "Hesaba bağlı public key'lerin tutulduğu attribute. Windows Hello for Business bu key'lerle parolasız giriş yapar."],
     genericwrite: ["GenericWrite", "Nesnenin attribute'larını değiştirme yetkisi."],
     opsec: ["OPSEC", "Test sırasında savunma tarafının dikkatini çekmeden çalışmaya yönelik önlemler."],
   };

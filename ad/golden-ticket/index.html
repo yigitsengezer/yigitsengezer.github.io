@@ -70,6 +70,7 @@
       <div class="nav-sub">ACL</div>
       <ul class="nav-list">
         <li><a href="../shadow-credentials/index.html">Shadow Credentials</a></li>
+        <li><a href="../dcsync/index.html">DCSync</a></li>
       </ul>
       <div class="nav-sub">ADCS</div>
       <ul class="nav-list">
@@ -104,7 +105,7 @@
       <h2 id="nedir">Golden Ticket nedir?<a class="hash" href="#nedir">#</a></h2>
       <p>Golden Ticket, krbtgt hesabının key'iyle sahte bir <span data-k="tgt">TGT</span> üretilmesidir. KDC bütün TGT'leri <span data-k="krbtgt">krbtgt</span> key'iyle şifreler ve açabildiği her TGT'nin içindekine güvenir. Bu key'e sahip olan, istediği kullanıcı ve grup bilgisiyle kendi TGT'sini yazabilir.</p>
       <p>Sahte TGT ile istenen her service ticket'a TGT'deki <span data-k="pac">PAC</span> kopyalanır. Böylece saldırgan domain'deki her servise Domain Admins üyesi olarak erişir. <a href="../silver-ticket/index.html">Silver Ticket</a> tek bir servise erişim verirken Golden Ticket bütün domain'e erişim verir.</p>
-      <p>krbtgt hash'i genelde domain ele geçirildikten sonra <span data-k="dcsync">DCSync</span> ile alınır. Bu yüzden Golden Ticket bir erişim yolundan çok kalıcılık yöntemidir: krbtgt parolası nadiren değiştiği için aynı key aylarca, hatta yıllarca kullanılabilir.</p>
+      <p>krbtgt hash'i genelde domain ele geçirildikten sonra <a href="../dcsync/index.html">DCSync</a> ile alınır. Bu yüzden Golden Ticket bir erişim yolundan çok kalıcılık yöntemidir: krbtgt parolası nadiren değiştiği için aynı key aylarca, hatta yıllarca kullanılabilir.</p>
 
       <h2 id="gereklilikler">Gereklilikler<a class="hash" href="#gereklilikler">#</a></h2>
       <div class="req-grid">

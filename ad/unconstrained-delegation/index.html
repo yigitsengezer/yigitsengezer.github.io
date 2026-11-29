@@ -51,6 +51,7 @@
       <div class="nav-sub">ACL</div>
       <ul class="nav-list">
         <li><a href="../shadow-credentials/index.html">Shadow Credentials</a></li>
+        <li><a href="../dcsync/index.html">DCSync</a></li>
       </ul>
       <div class="nav-sub">ADCS</div>
       <ul class="nav-list">
@@ -85,7 +86,7 @@
       <h2 id="nedir">Unconstrained Delegation nedir?<a class="hash" href="#nedir">#</a></h2>
       <p><span data-k="deleg">Delegation</span>, bir servisin kendisine bağlanan kullanıcı adına başka servislere erişebilmesini sağlar. Örneğin bir web uygulaması, kullanıcı adına veritabanına bağlanır.</p>
       <p>Unconstrained delegation bunun en eski ve en geniş hâlidir. Bir bilgisayarda <span data-k="tfd">TRUSTED_FOR_DELEGATION</span> açıksa, bu bilgisayara Kerberos ile bağlanan her hesabın <span data-k="tgt">TGT</span>'si service ticket'ının içinde sunucuya gönderilir. Sunucu bu TGT'yi bellekte tutar ve hesap adına domain'deki herhangi bir servise erişebilir.</p>
-      <p>Böyle bir sunucuyu ele geçiren saldırgan bellekteki TGT'leri alır. Bir admin'in bağlanmasını beklemek yerine DC'yi bu sunucuya <span data-k="coerce">coerce ederek</span> DC'nin machine account'unun TGT'sini de alabilir. Bu TGT ile <span data-k="dcsync">DCSync</span> yapılır.</p>
+      <p>Böyle bir sunucuyu ele geçiren saldırgan bellekteki TGT'leri alır. Bir admin'in bağlanmasını beklemek yerine DC'yi bu sunucuya <span data-k="coerce">coerce ederek</span> DC'nin machine account'unun TGT'sini de alabilir. Bu TGT ile <a href="../dcsync/index.html">DCSync</a> yapılır.</p>
 
       <h2 id="gereklilikler">Gereklilikler<a class="hash" href="#gereklilikler">#</a></h2>
       <div class="req-grid">

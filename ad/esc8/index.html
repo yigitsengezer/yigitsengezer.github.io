@@ -97,6 +97,7 @@
       <div class="nav-sub">ACL</div>
       <ul class="nav-list">
         <li><a href="../shadow-credentials/index.html">Shadow Credentials</a></li>
+        <li><a href="../dcsync/index.html">DCSync</a></li>
       </ul>
       <div class="nav-sub">ADCS</div>
       <ul class="nav-list">
@@ -130,7 +131,7 @@
 
       <h2 id="nedir">ESC8 nedir?<a class="hash" href="#nedir">#</a></h2>
       <p>AD CS'nin <span data-k="webenroll">Web Enrollment</span> sayfası (/certsrv) sertifika isteklerini HTTP üzerinden alır ve NTLM ile kimlik doğrular. <span data-k="epa">EPA</span> kapalıysa bu sayfa, kendisine relay edilmiş bir NTLM kimlik doğrulamasını ayırt edemez.</p>
-      <p>Saldırgan DC'yi kendi makinesine <span data-k="coerce">coerce</span> eder, gelen NTLM kimliğini CA'nın web sayfasına <span data-k="relay">relay</span> eder ve DC01$ adına sertifika alır. Bu sertifikayla <span data-k="pkinit">PKINIT</span> üzerinden DC'nin TGT'si alınır ve <span data-k="dcsync">DCSync</span> yapılır.</p>
+      <p>Saldırgan DC'yi kendi makinesine <span data-k="coerce">coerce</span> eder, gelen NTLM kimliğini CA'nın web sayfasına <span data-k="relay">relay</span> eder ve DC01$ adına sertifika alır. Bu sertifikayla <span data-k="pkinit">PKINIT</span> üzerinden DC'nin TGT'si alınır ve <a href="../dcsync/index.html">DCSync</a> yapılır.</p>
       <p>Tek gereken sıradan bir domain kullanıcısıdır. Sertifika sisteminin genel yapısı <a href="../esc1/index.html">ESC1</a>, relay'in LDAP'a yapılan hâli <a href="../ntlm-relay-ldap/index.html">NTLM Relay to LDAP</a> notunda anlatılıyor.</p>
 
       <h2 id="gereklilikler">Gereklilikler<a class="hash" href="#gereklilikler">#</a></h2>

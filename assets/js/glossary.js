@@ -70,6 +70,8 @@
     relay: ["NTLM relay", "Saldırgana gelen NTLM kimlik doğrulamasını başka bir sunucuya aktarıp kurbanın adına oturum açmak."],
     kcl: ["msDS-KeyCredentialLink", "Hesaba bağlı public key'lerin tutulduğu attribute. Windows Hello for Business bu key'lerle parolasız giriş yapar."],
     webclient: ["WebClient", "Windows'un WebDAV istemcisi. Çalışıyorsa \\\\sunucu@80\\yol gibi adreslere SMB yerine HTTP ile bağlanır ve NTLM kimliği HTTP üzerinden gider."],
+    writedacl: ["WriteDacl", "Bir object'in ACL'ini değiştirme yetkisi. Sahibi kendine o object üzerinde istediği yetkiyi verebilir."],
+    replrights: ["Replikasyon yetkisi", "Domain object'inde verilen DS-Replication-Get-Changes ve DS-Replication-Get-Changes-All yetkileri. İkisi birlikte hash'lerin replikasyonuna izin verir."],
     genericwrite: ["GenericWrite", "Nesnenin attribute'larını değiştirme yetkisi."],
     opsec: ["OPSEC", "Test sırasında savunma tarafının dikkatini çekmeden çalışmaya yönelik önlemler."],
   };

